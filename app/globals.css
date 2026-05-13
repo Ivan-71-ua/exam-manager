@@ -1,26 +1,361 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+    box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.hero {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.hero h1,
+.pageHeader h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 18px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.button,
+.secondaryButton {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button {
+    background: #2563eb;
+    color: white;
+}
+
+.button:hover {
+    background: #1d4ed8;
+}
+
+.button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.secondaryButton {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.secondaryButton:hover {
+    background: #d1d5db;
+}
+
+.pageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.form {
+    display: grid;
+    gap: 18px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+}
+
+.field span {
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.errorBox {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 14px 16px;
+    border-radius: 10px;
+}
+
+.errorBox ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.sectionHeader {
+    margin: 32px 0 18px;
+}
+
+.sectionHeader h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+.sectionHeader p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.examGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.examCard {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: grid;
+    gap: 18px;
+}
+
+.examCard h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.examDate {
+    margin: 0 0 8px;
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.examInfo {
+    display: grid;
+    gap: 8px;
+}
+
+.examInfo p {
+    margin: 0;
+    color: #4b5563;
+}
+
+.cardActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.emptyState {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+
+.emptyState h2 {
+    margin: 0;
+}
+
+.emptyState p {
+    margin: 0;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+.detailsCard {
+    display: grid;
+    gap: 16px;
+}
+
+.detailsRow {
+    display: grid;
+    gap: 6px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.detailsRow span {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.detailsRow strong {
+    font-size: 18px;
+}
+
+.detailsActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+    .hero,
+    .pageHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .button,
+    .secondaryButton {
+        width: 100%;
+    }
+
+    .heroButton {
+        width: 100%;
+    }
+}
+
+.dangerButton {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #dc2626;
+    color: white;
+}
+
+.dangerButton:hover {
+    background: #b91c1c;
+}
+
+.dangerButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.toolbar {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.searchField,
+.sortField {
+    display: grid;
+    gap: 8px;
+}
+
+.searchField span,
+.sortField span {
+    font-weight: 700;
+}
+
+.searchField input,
+.sortField select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 16px;
+    background: white;
+}
+
+.searchField input:focus,
+.sortField select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+@media (max-width: 700px) {
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+}
+
+.heroButton {
+    min-width: 174px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+
+.notFoundCard {
+    background: white;
+    padding: 36px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+}
+
+.notFoundCard h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.notFoundCard p {
+    margin: 0;
+    max-width: 560px;
+    color: #4b5563;
+    line-height: 1.5;
 }

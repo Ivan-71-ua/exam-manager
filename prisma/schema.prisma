@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Exam {
+  id        Int      @id @default(autoincrement())
+  subject   String
+  teacher   String
+  examDate  DateTime
+  groupCode String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

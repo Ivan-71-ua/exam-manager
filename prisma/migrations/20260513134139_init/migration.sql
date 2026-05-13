@@ -1,0 +1,10 @@
+-- CreateTable
+CREATE TABLE "Exam" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "subject" TEXT NOT NULL,
+    "teacher" TEXT NOT NULL,
+    "examDate" DATETIME NOT NULL,
+    "groupCode" TEXT NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL
+);
